@@ -1,0 +1,655 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Dr. Sachin Harle: Assistant Professor and bioinformatician at MIT World Peace University, Pune, working on NGS and viral metagenomics.">
+<meta property="og:title" content="Dr. Sachin Harle">
+<meta property="og:description" content="Dr. Sachin Harle: Assistant Professor and bioinformatician at MIT World Peace University, Pune, working on NGS and viral metagenomics.">
+<meta property="og:type" content="profile">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Dr. Sachin Harle</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: a genome-browser metaphor. Sticky "locus" bar tracks scroll; hero with live double helix;
+   career drawn as browser tracks on a year axis; skills as a clickable analysis pipeline. */
+:root {
+  --bg: #eef3f2;
+  --surface: #ffffff;
+  --sunk: #e3ebe9;
+  --fg: #10201e;
+  --muted: #546562;
+  --line: #cfdcd9;
+  --accent: #0b7a72;
+  --accent-soft: #d6ece9;
+  --base-a: #2f8f4e; --base-c: #2f5fd1; --base-g: #c88a12; --base-t: #c4473a;
+  --display: "Bricolage Grotesque", "Segoe UI", system-ui, sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0b1312; --surface: #12201f; --sunk: #0f1a19; --fg: #e3ecea; --muted: #93a6a3; --line: #243433;
+    --accent: #4fd1c1; --accent-soft: #143230;
+    --base-a: #6fcf8d; --base-c: #86a6ff; --base-g: #f0b847; --base-t: #f08a7e;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0b1312; --surface: #12201f; --sunk: #0f1a19; --fg: #e3ecea; --muted: #93a6a3; --line: #243433;
+  --accent: #4fd1c1; --accent-soft: #143230;
+  --base-a: #6fcf8d; --base-c: #86a6ff; --base-g: #f0b847; --base-t: #f08a7e;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 72px); }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; animation: none !important; } }
+body { background: var(--bg); color: var(--fg); font: 400 1rem/1.65 var(--body); }
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+.gutter { padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); }
+.wrap { max-width: 1120px; margin: 0 auto; }
+a { color: var(--accent); text-underline-offset: 3px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+h1, h2, h3 { font-family: var(--display); text-wrap: balance; margin: 0; }
+p { margin: 0; }
+.label { font: 500 .72rem/1.3 var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--muted); }
+
+/* ---------- Locus bar (sticky nav) ---------- */
+.locus { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: color-mix(in srgb, var(--surface) 92%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+.locus .wrap { display: flex; align-items: center; gap: 18px; padding-block: 10px; }
+.locus .mark { font: 800 1rem var(--display); color: var(--fg); text-decoration: none; white-space: nowrap; }
+.locus .coord { font: 400 .72rem var(--mono); color: var(--muted); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.chrom { flex: 1; min-width: 0; position: relative; display: flex; height: 30px; border-radius: 15px; background: var(--sunk); border: 1px solid var(--line); overflow: hidden; }
+.chrom a { flex: 1; display: grid; place-items: center; font: 500 .72rem var(--mono); letter-spacing: .04em; color: var(--muted); text-decoration: none; position: relative; z-index: 1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-inline: 4px; }
+.chrom a + a { border-left: 1px solid var(--line); }
+.chrom a.on { color: var(--accent); font-weight: 500; }
+.chrom a.on::after { content: ""; position: absolute; inset: 0; background: var(--accent-soft); z-index: -1; }
+.chrom .cursor { position: absolute; top: 0; bottom: 0; width: 2px; background: var(--accent); z-index: 2; left: 0; pointer-events: none; }
+
+/* ---------- Hero ---------- */
+.hero .wrap { display: grid; gap: 22px; padding-block: 56px 8px; }
+.eyebrow { display: flex; flex-wrap: wrap; gap: 8px 16px; }
+.eyebrow span { font: 500 .78rem var(--mono); color: var(--muted); }
+.eyebrow span:first-child { color: var(--accent); }
+.hero h1 { font-size: clamp(2.8rem, 8.5vw, 6.4rem); line-height: .96; letter-spacing: -.035em; font-weight: 800; }
+.hero h1 .dr { color: var(--accent); }
+.roles { display: flex; flex-wrap: wrap; gap: 8px; }
+.roles span { font: 500 .9rem var(--body); padding: 6px 14px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); }
+.hero p.lede { font-size: 1.15rem; color: var(--muted); max-width: 60ch; }
+.actions { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; padding: 12px 20px; border-radius: 999px; font: 500 .95rem var(--body); text-decoration: none; border: 1px solid var(--line); color: var(--fg); background: var(--surface); cursor: pointer; transition: transform .15s, border-color .15s; }
+.btn:hover { transform: translateY(-1px); border-color: var(--accent); }
+.btn.primary { background: var(--accent); color: var(--bg); border-color: var(--accent); }
+.intro { display: grid; grid-template-columns: 1fr 300px; gap: 48px; align-items: center; }
+.intro > * { min-width: 0; }
+.intro-text { display: grid; gap: 22px; }
+.portrait { position: relative; margin: 0; padding: 14px; display: grid; gap: 10px; }
+.portrait img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; max-width: 100%; }
+.portrait .corner { position: absolute; width: 22px; height: 22px; border: 0 solid var(--accent); }
+.portrait .tl { top: 0; left: 0; border-top-width: 2px; border-left-width: 2px; }
+.portrait .tr { top: 0; right: 0; border-top-width: 2px; border-right-width: 2px; }
+.portrait .bl { bottom: 0; left: 0; border-bottom-width: 2px; border-left-width: 2px; }
+.portrait .br { bottom: 0; right: 0; border-bottom-width: 2px; border-right-width: 2px; }
+.portrait figcaption { display: flex; justify-content: space-between; gap: 8px; font: 400 .7rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.profiles { display: flex; flex-wrap: wrap; gap: 8px; }
+.profiles a { display: inline-flex; align-items: center; gap: 8px; padding: 7px 13px 7px 8px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); text-decoration: none; font: 500 .85rem var(--body); transition: border-color .15s; }
+.profiles a:hover { border-color: var(--accent); }
+.profiles a b { display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding-inline: 4px; border-radius: 6px; font: 600 .68rem var(--mono); background: var(--accent-soft); color: var(--accent); }
+.profiles.on-dark { margin-top: 8px; }
+.profiles.on-dark a { background: transparent; color: var(--bg); border-color: color-mix(in srgb, var(--bg) 22%, transparent); }
+.profiles.on-dark a b { background: var(--bg); color: var(--fg); }
+.helix-box { position: relative; margin-top: 8px; }
+#helix { display: block; width: 100%; height: 150px; max-width: 100%; }
+.helix-read { position: absolute; left: 0; bottom: -4px; font: 400 .72rem var(--mono); color: var(--muted); letter-spacing: .05em; }
+
+/* ---------- Stats ---------- */
+.stats { display: grid; grid-template-columns: repeat(4, 1fr); border: 1px solid var(--line); border-radius: 16px; background: var(--surface); overflow: hidden; margin-top: 28px; }
+.stat { padding: 22px 22px; display: grid; gap: 6px; align-content: start; }
+.stat + .stat { border-left: 1px solid var(--line); }
+.stat strong { font: 800 clamp(1.7rem, 3.6vw, 2.5rem)/1 var(--display); font-variant-numeric: tabular-nums; letter-spacing: -.02em; }
+.stat span { color: var(--muted); font-size: .88rem; }
+.genomes { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+.genomes i { width: 12px; height: 12px; border-radius: 50%; border: 2px solid var(--accent); display: block; }
+
+/* ---------- Sections ---------- */
+section .wrap { padding-block: 72px; }
+.sec-head { display: grid; gap: 8px; margin-bottom: 32px; }
+.sec-head h2 { font-size: clamp(1.8rem, 4vw, 2.6rem); font-weight: 800; letter-spacing: -.02em; }
+.sec-head p { color: var(--muted); max-width: 60ch; }
+.sec-head .label { color: var(--accent); }
+
+/* Profile */
+.profile { display: grid; grid-template-columns: 1.6fr 1fr; gap: 48px; align-items: start; }
+.profile > * { min-width: 0; }
+.profile .text { display: grid; gap: 1em; font-size: 1.08rem; max-width: 64ch; }
+.facts { margin: 0; display: grid; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 6px 20px; }
+.facts div { display: grid; gap: 2px; padding-block: 12px; }
+.facts div + div { border-top: 1px solid var(--line); }
+.facts dt { font: 500 .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.facts dd { margin: 0; font-weight: 500; }
+
+/* Career browser */
+.browser { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+.browser-bar { display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; padding: 12px 18px; border-bottom: 1px solid var(--line); background: var(--sunk); }
+.legend { display: flex; gap: 14px; flex-wrap: wrap; }
+.legend span { display: inline-flex; align-items: center; gap: 6px; font: 400 .75rem var(--mono); color: var(--muted); }
+.legend i { width: 14px; height: 8px; border-radius: 2px; display: inline-block; }
+.track-scroll { overflow-x: auto; }
+.tracks { min-width: 760px; padding: 8px 18px 14px; }
+.track { display: grid; grid-template-columns: 96px 1fr; align-items: center; border-bottom: 1px dashed var(--line); }
+.track:last-child { border-bottom: 0; }
+.track-name { font: 500 .72rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.lane { position: relative; }
+.axis { height: 28px; }
+.axis span { position: absolute; top: 6px; transform: translateX(-50%); font: 400 .72rem var(--mono); color: var(--muted); font-variant-numeric: tabular-nums; }
+.axis span::after { content: ""; position: absolute; left: 50%; top: 18px; width: 1px; height: 6px; background: var(--line); }
+.feat { position: absolute; height: 22px; border-radius: 4px; border: 0; padding: 0 6px; cursor: pointer; font: 500 .7rem var(--mono); color: #fff; text-align: left; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; background: var(--accent); transition: transform .15s, box-shadow .15s; }
+.feat.role { background: var(--accent); color: var(--bg); }
+.feat.teach { background: var(--base-g); color: var(--bg); }
+.feat.edu { width: 14px; height: 14px; padding: 0; border-radius: 2px; transform: translateX(-50%) rotate(45deg); background: var(--base-c); }
+.feat.ws { width: 4px; height: 18px; padding: 0; border-radius: 2px; transform: translateX(-50%); background: var(--base-t); }
+.feat:hover { box-shadow: 0 0 0 3px var(--accent-soft); }
+.feat.sel { box-shadow: 0 0 0 2px var(--surface), 0 0 0 4px var(--fg); }
+.now-line { position: absolute; top: 0; bottom: 0; width: 0; border-left: 1px dashed var(--accent); pointer-events: none; }
+.detail { border-top: 1px solid var(--line); padding: 22px 24px 26px; display: grid; grid-template-columns: 200px 1fr; gap: 24px; min-height: 150px; }
+.detail > * { min-width: 0; }
+.detail .when { font: 500 .85rem var(--mono); color: var(--accent); font-variant-numeric: tabular-nums; }
+.detail .kind { margin-top: 6px; }
+.detail h3 { font-size: 1.4rem; font-weight: 700; }
+.detail .org { color: var(--muted); margin-top: 4px; }
+.detail ul { margin: 12px 0 0; padding-left: 1.1em; display: grid; gap: 4px; max-width: 70ch; }
+.hint { font: 400 .75rem var(--mono); color: var(--muted); }
+.nav-btns { display: flex; gap: 8px; margin-top: 14px; }
+.nav-btns button { font: 500 .8rem var(--mono); padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.nav-btns button:hover { border-color: var(--accent); }
+
+/* Research */
+.pubs { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.pub { background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px; display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.pub .yr { font: 800 2rem/1 var(--display); color: var(--accent); letter-spacing: -.02em; }
+.pub .venue { font: 500 .75rem var(--mono); color: var(--muted); letter-spacing: .03em; }
+.pub h3 { font: 600 1.02rem/1.45 var(--body); }
+.pub .authors { color: var(--muted); font-size: .88rem; margin-top: auto; }
+.pub .authors b { color: var(--fg); font-weight: 600; }
+.ncbi { margin-top: 16px; display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; padding: 22px 24px; border-radius: 16px; background: var(--accent-soft); }
+.ncbi > * { min-width: 0; }
+.ncbi strong { font: 800 3rem/1 var(--display); color: var(--accent); letter-spacing: -.03em; }
+.ncbi p { max-width: 62ch; }
+.acc { margin-top: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; display: grid; gap: 14px; }
+.acc-head { display: flex; justify-content: space-between; align-items: baseline; gap: 8px 16px; flex-wrap: wrap; }
+.acc-head h3 { font: 700 1.15rem var(--display); }
+.acc-head:not(:first-child) { margin-top: 10px; }
+.acc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.accn { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--line); background: var(--sunk); text-decoration: none; color: var(--fg); transition: border-color .15s, transform .15s; min-width: 0; }
+.accn:hover { border-color: var(--accent); transform: translateY(-1px); }
+.accn .id { font: 500 .88rem var(--mono); color: var(--accent); }
+.accn .nm { font-size: .82rem; color: var(--muted); grid-column: 1 / -1; grid-row: 2; }
+.accn .len { font: 400 .72rem var(--mono); color: var(--muted); grid-column: 2; grid-row: 1; align-self: center; font-variant-numeric: tabular-nums; }
+.accn .bar { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: var(--line); overflow: hidden; }
+.accn .bar i { display: block; height: 100%; background: var(--accent); }
+.accn.alt .id { color: var(--base-c); }
+.accn.alt .bar i { background: var(--base-c); }
+.accn.fel .id { color: var(--base-g); }
+.accn.fel .bar i { background: var(--base-g); }
+.accn .nm { overflow-wrap: anywhere; }
+.acc-grid.five { grid-template-columns: repeat(5, 1fr); }
+@media (max-width: 1000px) { .acc-grid.five { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 480px) { .acc-grid.five { grid-template-columns: 1fr; } }
+
+/* Pipeline */
+.pipeline { display: grid; grid-template-columns: repeat(6, 1fr); gap: 10px; counter-reset: stage; }
+.stage { position: relative; text-align: left; padding: 14px 14px 16px; border-radius: 14px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; color: var(--fg); font: inherit; display: grid; gap: 6px; align-content: start; transition: border-color .15s, background .15s; min-width: 0; }
+.stage:hover { border-color: var(--accent); }
+.stage .step { font: 500 .7rem var(--mono); color: var(--muted); letter-spacing: .06em; }
+.stage strong { font: 700 1rem/1.25 var(--display); }
+.stage .n { font: 400 .75rem var(--mono); color: var(--muted); }
+.stage[aria-selected="true"] { background: var(--accent); border-color: var(--accent); color: var(--bg); }
+.stage[aria-selected="true"] .step, .stage[aria-selected="true"] .n { color: var(--bg); opacity: .8; }
+.stage:not(:last-child)::after { content: "→"; position: absolute; right: -10px; top: 50%; transform: translate(50%, -50%); color: var(--muted); font: 400 .9rem var(--mono); z-index: 1; }
+.stage-panel { margin-top: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: grid; grid-template-columns: 1fr 1.4fr; gap: 28px; align-items: start; }
+.stage-panel > * { min-width: 0; }
+.stage-panel h3 { font-size: 1.5rem; font-weight: 700; }
+.stage-panel p { color: var(--muted); margin-top: 8px; }
+.tools { display: flex; flex-wrap: wrap; gap: 8px; }
+.tool { font: 500 .85rem var(--mono); padding: 8px 14px; border-radius: 10px; background: var(--sunk); border: 1px solid var(--line); animation: pop .3s both; }
+.tool:nth-child(2) { animation-delay: .03s } .tool:nth-child(3) { animation-delay: .06s } .tool:nth-child(4) { animation-delay: .09s } .tool:nth-child(5) { animation-delay: .12s } .tool:nth-child(6) { animation-delay: .15s } .tool:nth-child(7) { animation-delay: .18s }
+@keyframes pop { from { transform: translateY(4px); opacity: .4 } to { transform: none; opacity: 1 } }
+
+/* Workshops */
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.chip { font: 500 .82rem var(--body); padding: 7px 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); cursor: pointer; }
+.chip[aria-pressed="true"] { background: var(--fg); color: var(--bg); border-color: var(--fg); }
+.chip .c { font-family: var(--mono); opacity: .7; margin-left: 4px; }
+.ws-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; }
+.ws { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px; display: grid; gap: 6px; align-content: start; min-width: 0; }
+.ws .top { display: flex; justify-content: space-between; gap: 8px; }
+.ws .yr { font: 500 .8rem var(--mono); color: var(--accent); font-variant-numeric: tabular-nums; }
+.ws .kind { font: 500 .68rem var(--mono); letter-spacing: .06em; text-transform: uppercase; color: var(--muted); }
+.ws strong { font-weight: 600; line-height: 1.4; }
+.ws small { color: var(--muted); font-size: .85rem; line-height: 1.5; }
+
+/* Education */
+.edu { list-style: none; margin: 0; padding: 0; display: grid; }
+.edu li { display: grid; grid-template-columns: 120px 28px 1fr; gap: 0 16px; }
+.edu li > * { min-width: 0; }
+.edu .yr { font: 700 1.3rem var(--display); color: var(--accent); text-align: right; padding-top: 14px; font-variant-numeric: tabular-nums; }
+.edu .rail { position: relative; }
+.edu .rail::before { content: ""; position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; background: var(--line); transform: translateX(-50%); }
+.edu .rail::after { content: ""; position: absolute; left: 50%; top: 22px; width: 12px; height: 12px; border-radius: 50%; background: var(--bg); border: 3px solid var(--accent); transform: translateX(-50%); }
+.edu .body { padding-block: 14px 22px; }
+.edu h3 { font: 600 1.1rem var(--body); }
+.edu p { color: var(--muted); }
+.edu .thesis { margin-top: 6px; font-size: .92rem; padding-left: 12px; border-left: 2px solid var(--line); }
+
+/* Contact */
+.contact { background: var(--fg); color: var(--bg); }
+.contact .wrap { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+.contact .wrap > * { min-width: 0; }
+.contact .label { color: inherit; opacity: .7; }
+.contact h2 { font-size: clamp(2rem, 5vw, 3.4rem); font-weight: 800; letter-spacing: -.025em; margin-top: 10px; }
+.cards { display: grid; gap: 10px; }
+.ccard { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; align-items: center; padding: 16px 18px; border-radius: 14px; border: 1px solid color-mix(in srgb, var(--bg) 22%, transparent); }
+.ccard .k { font: 500 .7rem var(--mono); letter-spacing: .08em; text-transform: uppercase; opacity: .7; grid-column: 1; }
+.ccard .v { font: 500 1.05rem var(--mono); user-select: all; word-break: break-all; grid-column: 1; }
+.ccard button { grid-column: 2; grid-row: 1 / span 2; font: 500 .82rem var(--body); padding: 8px 14px; border-radius: 999px; border: 0; background: var(--bg); color: var(--fg); cursor: pointer; }
+.copied { font: 400 .8rem var(--mono); color: inherit; opacity: .8; min-height: 1.2em; }
+footer .wrap { padding-block: 26px 40px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: .85rem; }
+
+@media (max-width: 900px) {
+  .pipeline { grid-template-columns: repeat(3, 1fr); }
+  .stage:nth-child(3)::after { display: none; }
+  .pubs, .ws-grid, .acc-grid { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 480px) { .acc-grid { grid-template-columns: 1fr; } .acc { padding: 18px 16px; } }
+@media (max-width: 680px) {
+  .locus .coord { display: none; }
+  .locus .wrap { gap: 12px; }
+  .chrom a { font-size: .64rem; }
+  .profile, .stage-panel, .contact .wrap, .detail, .ncbi, .intro { grid-template-columns: 1fr; }
+  .intro { gap: 28px; }
+  .portrait { order: -1; width: 200px; }
+  .profile { gap: 28px; }
+  .stats { grid-template-columns: 1fr 1fr; }
+  .stat:nth-child(3) { border-left: 0; }
+  .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
+  .pipeline { grid-template-columns: 1fr 1fr; }
+  .stage::after { display: none; }
+  .pubs, .ws-grid { grid-template-columns: 1fr; }
+  .edu li { grid-template-columns: 64px 24px 1fr; gap: 0 10px; }
+  .edu .yr { font-size: 1.05rem; }
+  .hero .wrap { padding-top: 36px; }
+  section .wrap { padding-block: 52px; }
+  #helix { height: 110px; }
+}
+@media (max-width: 420px) { .chrom a:nth-child(n+5) { display: none; } }
+</style>
+
+</head>
+<body>
+<header class="locus gutter">
+  <div class="wrap">
+    <a class="mark" href="#top">S. Harle</a>
+    <nav class="chrom" id="chrom" aria-label="Sections">
+      <a href="#profile" data-sec="profile">Profile</a>
+      <a href="#career" data-sec="career">Career</a>
+      <a href="#research" data-sec="research">Research</a>
+      <a href="#skills" data-sec="skills">Skills</a>
+      <a href="#workshops" data-sec="workshops">Training</a>
+      <a href="#education" data-sec="education">Education</a>
+      <a href="#contact" data-sec="contact">Contact</a>
+      <span class="cursor" id="cursor"></span>
+    </nav>
+    <span class="coord" id="coord">chr:SH 0 bp</span>
+  </div>
+</header>
+
+<main>
+  <div class="hero gutter" id="top">
+    <div class="wrap">
+      <div class="intro">
+        <div class="intro-text">
+          <div class="eyebrow"><span>● Currently at MIT-WPU, Pune</span><span>Ph.D. Biotechnology</span><span>CSIR-JRF</span></div>
+          <h1><span class="dr">Dr.</span> Sachin Harle</h1>
+          <div class="roles"><span>Assistant Professor</span><span>Bioinformatician</span><span>NGS &amp; Viral Metagenomics</span></div>
+          <p class="lede">I read viral genomes from sequencing data and teach students how to do the same. My work spans genome and transcriptome assembly, molecular docking and molecular dynamics simulation.</p>
+          <div class="actions">
+            <a class="btn primary" href="#career">Explore my career track →</a>
+            <a class="btn" href="#contact">Get in touch</a>
+          </div>
+          <div class="profiles"><a href="https://www.linkedin.com/in/dr-sachin-harle-13ab56216/" target="_blank" rel="noopener"><b>in</b>LinkedIn</a><a href="https://scholar.google.com/citations?user=-TJ_ASwAAAAJ" target="_blank" rel="noopener"><b>GS</b>Google Scholar</a><a href="https://orcid.org/0000-0001-5572-4047" target="_blank" rel="noopener"><b>iD</b>ORCID</a><a href="https://github.com/sachinharle" target="_blank" rel="noopener"><b>&lt;/&gt;</b>GitHub</a></div>
+        </div>
+        <figure class="portrait">
+          <span class="corner tl"></span><span class="corner tr"></span><span class="corner bl"></span><span class="corner br"></span>
+          <img src="data:image/jpeg;base64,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" alt="Portrait of Dr. Sachin Harle" width="300" height="375">
+          <figcaption><span>MIT-WPU</span><span>Pune, IN</span></figcaption>
+        </figure>
+      </div>
+      <div class="helix-box">
+        <canvas id="helix" aria-hidden="true"></canvas>
+        <span class="helix-read" id="helix-read">5′–ATGTTTTTGATACTTTTAATTTCC–3′</span>
+      </div>
+      <div class="stats">
+        <div class="stat"><strong>12</strong><span>Complete bovine coronavirus genomes on NCBI</span></div>
+        <div class="stat"><strong>10+</strong><span>Years of teaching, training and software work</span></div>
+        <div class="stat"><strong>3</strong><span>Publications in journals and conferences</span></div>
+        <div class="stat"><strong>9+</strong><span>Workshops &amp; trainings conducted</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="profile" class="gutter">
+    <div class="wrap">
+      <div class="sec-head"><span class="label">01 · Profile</span><h2>Bioinformatician and educator</h2></div>
+      <div class="profile">
+        <div class="text">
+          <p>I hold a Ph.D. in Biotechnology and currently work on NGS data with a focus on viral metagenomics. I have assembled and submitted 12 complete bovine coronavirus genomes to NCBI.</p>
+          <p>My experience covers genome and transcriptome assembly, molecular docking and molecular dynamics simulation, along with building and maintaining servers and databases.</p>
+          <p>For more than a decade I have taught, handled examinations, developed software and run soft-skills and ICT training for students and teachers.</p>
+        </div>
+        <dl class="facts">
+          <div><dt>Current role</dt><dd>Assistant Professor, Dept. of Bioscience &amp; Technology, MIT-WPU</dd></div>
+          <div><dt>Research focus</dt><dd>NGS data, viral metagenomics</dd></div>
+          <div><dt>Based in</dt><dd>Pune, Maharashtra, India</dd></div>
+          <div><dt>Works on</dt><dd>Linux, macOS, Windows</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section id="career" class="gutter">
+    <div class="wrap">
+      <div class="sec-head"><span class="label">02 · Career</span><h2>Career, viewed like a genome browser</h2><p>Each feature on the tracks is a role, degree or workshop placed on a year axis. Select any feature to read its details.</p></div>
+      <div class="browser">
+        <div class="browser-bar">
+          <div class="legend">
+            <span><i style="background:var(--accent)"></i>Research &amp; academic roles</span>
+            <span><i style="background:var(--base-g)"></i>Teaching &amp; training</span>
+            <span><i style="background:var(--base-c)"></i>Degrees</span>
+            <span><i style="background:var(--base-t);width:4px"></i>Workshops</span>
+          </div>
+          <span class="hint">2008 → 2026</span>
+        </div>
+        <div class="track-scroll">
+          <div class="tracks" id="tracks"></div>
+        </div>
+        <div class="detail" id="detail" aria-live="polite"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="research" class="gutter">
+    <div class="wrap">
+      <div class="sec-head"><span class="label">03 · Research</span><h2>Publications &amp; data</h2></div>
+      <ol class="pubs">
+        <li class="pub">
+          <span class="yr">2025</span>
+          <span class="venue">Genomics 117(4): 111063</span>
+          <h3>Genomic insights into the potency and functional roles of Lactobacillus species in term and preterm births</h3>
+          <p class="authors">Talukdar D., Jinnenahalli Rajua Y., Jana P., et al., <b>Harle S.</b>, … Das B., GARBH-Ini study group</p>
+        </li>
+        <li class="pub">
+          <span class="yr">2025</span>
+          <span class="venue">IEEE · ICICIS 2025</span>
+          <h3>Stability of Gut Microbiome Profiles: Effects of Storage Conditions and Preservation</h3>
+          <p class="authors">Bokey N., <b>Harle S.</b>, Joy J.</p>
+        </li>
+        <li class="pub">
+          <span class="yr">2017</span>
+          <span class="venue">KIJSET 4(1)</span>
+          <h3>Molecular docking study of herbal compounds against NF-κB using Schrödinger and AutoDock molecular docking softwares</h3>
+          <p class="authors"><b>Harle S.</b>, Wadegaonkar P.</p>
+        </li>
+      </ol>
+      <div class="ncbi">
+        <strong>12</strong>
+        <div>
+          <p>Complete bovine coronavirus genomes assembled from Oxford Nanopore MinION data and submitted to NCBI, as part of the NASF project on coronavirus epidemiology and antiviral therapeutics.</p>
+        </div>
+      </div>
+      <div class="acc">
+        <div class="acc-head"><h3>Bovine coronavirus genomes</h3><span class="label">GenBank · 12 records · 2021–22 isolates</span></div>
+        <ul class="acc-grid" id="bcov"></ul>
+        <div class="acc-head"><h3>ACE2 receptor sequences</h3><span class="label">GenBank · 6 records · mRNA, complete cds</span></div>
+        <ul class="acc-grid" id="ace2"></ul>
+        <div class="acc-head"><h3>Feline coronavirus genomes</h3><span class="label">GenBank · 10 records · partial genomes · 2022–23 isolates</span></div>
+        <ul class="acc-grid five" id="fcov"></ul>
+        <p class="hint" style="margin-top:12px">Each record opens on NCBI Nucleotide in a new tab.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="skills" class="gutter">
+    <div class="wrap">
+      <div class="sec-head"><span class="label">04 · Skills</span><h2>My analysis pipeline</h2><p>From raw reads to molecular structure. Select a stage to see the tools I use there.</p></div>
+      <div class="pipeline" role="tablist" id="pipeline" aria-label="Pipeline stages"></div>
+      <div class="stage-panel" role="tabpanel" id="stage-panel"></div>
+    </div>
+  </section>
+
+  <section id="workshops" class="gutter">
+    <div class="wrap">
+      <div class="sec-head"><span class="label">05 · Training</span><h2>Workshops &amp; trainings conducted</h2></div>
+      <div class="filters" id="filters"></div>
+      <ul class="ws-grid" id="ws-grid"></ul>
+    </div>
+  </section>
+
+  <section id="education" class="gutter">
+    <div class="wrap">
+      <div class="sec-head"><span class="label">06 · Education</span><h2>Education</h2></div>
+      <ol class="edu">
+        <li><span class="yr">2019</span><span class="rail"></span><div class="body"><h3>Ph.D. Biotechnology</h3><p>Sant Gadge Baba Amravati University</p><p class="thesis">Thesis: Computational study of herbal compounds against cancer targets and their synergistic effect</p></div></li>
+        <li><span class="yr">2011</span><span class="rail"></span><div class="body"><h3>CSIR-UGC NET</h3><p>Qualified for Lectureship and JRF</p></div></li>
+        <li><span class="yr">2011</span><span class="rail"></span><div class="body"><h3>M.Sc. Bioinformatics</h3><p>Bioinformatics Centre, University of Pune</p><p class="thesis">Thesis: Drug side-effects database "DRUGEFFECT"</p></div></li>
+        <li><span class="yr">2009</span><span class="rail"></span><div class="body"><h3>B.Sc. Biochemistry</h3><p>Dr. Ambedkar College, Nagpur</p></div></li>
+        <li><span class="yr">2004</span><span class="rail"></span><div class="body"><h3>HSC &amp; SSC (2002)</h3><p>Jawahar Navodaya Vidyalaya, Amravati</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" class="contact gutter">
+    <div class="wrap">
+      <div>
+        <span class="label">07 · Contact</span>
+        <h2>Open to research collaborations, teaching and training.</h2>
+      </div>
+      <div class="cards">
+        <div class="ccard"><span class="k">Email</span><span class="v" id="email">sachin.harle@mitwpu.edu.in</span><button type="button" data-copy="email">Copy</button></div>
+        <div class="ccard"><span class="k">Location</span><span class="v">Pune, Maharashtra, India</span></div>
+        <div class="profiles on-dark"><a href="https://www.linkedin.com/in/dr-sachin-harle-13ab56216/" target="_blank" rel="noopener"><b>in</b>LinkedIn</a><a href="https://scholar.google.com/citations?user=-TJ_ASwAAAAJ" target="_blank" rel="noopener"><b>GS</b>Google Scholar</a><a href="https://orcid.org/0000-0001-5572-4047" target="_blank" rel="noopener"><b>iD</b>ORCID</a><a href="https://github.com/sachinharle" target="_blank" rel="noopener"><b>&lt;/&gt;</b>GitHub</a></div>
+        <span class="copied" id="copied" role="status" aria-live="polite"></span>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="gutter">
+  <div class="wrap"><span>© 2026 Dr. Sachin Harle</span><a href="#top">Back to top ↑</a></div>
+</footer>
+
+<script>
+const $ = s => document.querySelector(s);
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const css = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+/* ---------- 12 genome glyphs ---------- */
+const BCOV = [['OP820530.1','F31',2021,30867],['OP820531.1','F85',2021,30870],['OP820532.1','F93',2021,30928],['OP820533.1','N156',2021,30955],['OP820534.1','N48',2021,30948],['OP820535.1','N55',2021,31014],['OP820536.1','N60',2021,31019],['OP820537.1','N61',2021,31014],['OP820538.1','N70',2021,30871],['OP820539.1','N77',2021,30875],['OP820540.1','N388',2022,30941],['OP820541.1','N471',2022,30938]];
+const ACE2 = [['OP870040.1','Sheep · isoform X1',2687],['OP870039.1','Sheep · isoform X2',3242],['OP870038.1','Sheep · isoform X3',2826],['OP870037.1','Sheep · isoform X4',3346],['OP870036.1','Water buffalo · isoform X1',3713],['OP870035.1','Water buffalo · isoform X2',3586]];
+const FCOV = [['PP254206.1','FCoV · ZD/22/332i',29229],['PP254207.1','FCoV · ZD/22/337i',29229],['PP254208.1','FCoV · ZD/22/385i',29286],['PP254209.1','FCoV · ZD/22/519i',29221],['PP254210.1','FCoV · ZD/22/561i',29199],['PP254211.1','FCoV · ZD/22/563i',29175],['PP254212.1','FCoV · ZD/22/639i',29265],['PP254213.1','FIPV · ZD/22/719i',29224],['PP254214.1','FIPV · ZD/23/756i',29203],['PP254215.1','FCoV · Cat/MP/Or-Re/ZD/22-01/Di2',29219]];
+const ncbi = a => `https://www.ncbi.nlm.nih.gov/nuccore/${a}`;
+const maxLen = 31100;
+$('#bcov').innerHTML = BCOV.map(([a, iso, y, len]) => `<li><a class="accn" href="${ncbi(a)}" target="_blank" rel="noopener"><span class="id">${a}</span><span class="nm">BCoV/IND/${y}/${iso}</span><span class="bar"><i style="width:${(len / maxLen * 100).toFixed(1)}%"></i></span><span class="len">${len.toLocaleString('en-US')} bp</span></a></li>`).join('');
+$('#fcov').innerHTML = FCOV.map(([a, nm, len]) => `<li><a class="accn fel" href="${ncbi(a)}" target="_blank" rel="noopener"><span class="id">${a}</span><span class="nm">${nm}</span><span class="bar"><i style="width:${(len / maxLen * 100).toFixed(1)}%"></i></span><span class="len">${len.toLocaleString('en-US')} bp</span></a></li>`).join('');
+$('#ace2').innerHTML = ACE2.map(([a, nm, len]) => `<li><a class="accn alt" href="${ncbi(a)}" target="_blank" rel="noopener"><span class="id">${a}</span><span class="nm">${nm}</span><span class="bar"><i style="width:${(len / 4000 * 100).toFixed(1)}%"></i></span><span class="len">${len.toLocaleString('en-US')} bp</span></a></li>`).join('');
+
+/* ---------- Double helix ---------- */
+const SEQ = 'ATGTTTTTGATACTTTTAATTTCCTTACCAACGGCTTTTGCTGTTATAGGAGATTTAAAGTGTCCTCTTGATTCTCGTACTGGTTCATTGAATAATATAGATACAGGACC';
+const PAIR = { A: 'T', T: 'A', G: 'C', C: 'G' };
+const cv = $('#helix'), ctx = cv.getContext('2d');
+let phase = 0, colors = {}, visible = true;
+function readColors() { colors = { A: css('--base-a'), C: css('--base-c'), G: css('--base-g'), T: css('--base-t'), fg: css('--fg'), muted: css('--muted') }; }
+function drawHelix() {
+  const r = cv.getBoundingClientRect(), dpr = devicePixelRatio || 1;
+  if (cv.width !== Math.round(r.width * dpr)) { cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); }
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const w = r.width, h = r.height, mid = h / 2 - 6, amp = h * 0.32, step = 14, k = 0.045;
+  ctx.clearRect(0, 0, w, h);
+  const n = Math.ceil(w / step);
+  for (let i = 0; i < n; i++) {
+    const x = i * step + 7, a = x * k + phase;
+    const y1 = mid + Math.sin(a) * amp, y2 = mid + Math.sin(a + Math.PI) * amp;
+    const depth = (Math.cos(a) + 1) / 2;
+    const b = SEQ[i % SEQ.length], p = PAIR[b];
+    ctx.globalAlpha = 0.25 + depth * 0.55;
+    ctx.lineWidth = 3; ctx.lineCap = 'round';
+    ctx.strokeStyle = colors[b]; ctx.beginPath(); ctx.moveTo(x, y1); ctx.lineTo(x, (y1 + y2) / 2); ctx.stroke();
+    ctx.strokeStyle = colors[p]; ctx.beginPath(); ctx.moveTo(x, (y1 + y2) / 2); ctx.lineTo(x, y2); ctx.stroke();
+  }
+  for (const off of [0, Math.PI]) {
+    ctx.beginPath();
+    for (let x = 0; x <= w; x += 3) { const y = mid + Math.sin(x * k + phase + off) * amp; x ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+    ctx.globalAlpha = 0.9; ctx.lineWidth = 2.5; ctx.strokeStyle = colors.fg; ctx.stroke();
+  }
+  ctx.globalAlpha = 1;
+}
+function loop() { if (visible) { phase -= 0.012; drawHelix(); } requestAnimationFrame(loop); }
+readColors(); drawHelix();
+if (!reduce) requestAnimationFrame(loop);
+new IntersectionObserver(e => { visible = e[0].isIntersecting; }).observe(cv);
+// Rolling 5'→3' read under the helix
+let readPos = 0;
+if (!reduce) setInterval(() => { readPos = (readPos + 1) % SEQ.length; const s = (SEQ + SEQ).slice(readPos, readPos + 24); $('#helix-read').textContent = `5′–${s}–3′  pos ${String(readPos + 1).padStart(3, '0')}`; }, 260);
+
+/* ---------- Career browser ---------- */
+const Y0 = 2008, Y1 = 2027;
+const pct = y => ((y - Y0) / (Y1 - Y0)) * 100;
+const items = [
+  { id: 'mitwpu', track: 'roles', cls: 'role', s: 2024.67, e: 2026.97, short: 'Asst. Prof · MIT-WPU', when: 'Sep 2024 – present', kind: 'Academic role', title: 'Assistant Professor', org: 'Dept. of Bioscience & Technology, Dr. Vishwanath Karad MIT World Peace University, Pune', pts: ['Teaching and research in the Department of Bioscience & Technology.'] },
+  { id: 'thsti', track: 'roles', cls: 'role', s: 2023.33, e: 2024.67, short: 'Research Scientist · THSTI', when: 'May 2023 – Aug 2024', kind: 'Research role', title: 'Research Scientist', org: 'Translational Health Science and Technology Institute (THSTI), Faridabad', pts: ['Worked with Dr. Das on more than three research projects.'] },
+  { id: 'sppu', track: 'roles', cls: 'role', s: 2022.92, e: 2023.38, short: 'SPPU', when: 'Dec 2022 – May 2023', kind: 'Academic role', title: 'Assistant Professor (Contractual)', org: 'Dept. of Scientific Computing, Modeling & Simulation, Savitribai Phule Pune University', pts: [] },
+  { id: 'nihsad', track: 'roles', cls: 'role', s: 2021.67, e: 2022.92, short: 'SRF · NIHSAD', when: 'Sep 2021 – Nov 2022', kind: 'Research role', title: 'Senior Research Fellow', org: 'National Institute of High Security Animal Diseases (NASF project)', pts: ['Epidemiological studies and development of antiviral therapeutics against coronaviruses.', 'Genome assembly of viral sequences from Oxford Nanopore MinION data.'] },
+  { id: 'nucleome', track: 'roles', cls: 'role', s: 2019.92, e: 2020.67, short: 'Nucleome', when: 'Dec 2019 – Aug 2020', kind: 'Industry role', title: 'HPC & BioIT Support', org: 'Nucleome Informatics Pvt. Ltd., Hyderabad', pts: ['RNA-seq analysis on Illumina data.'] },
+  { id: 'tata', track: 'roles', cls: 'role', s: 2008.42, e: 2009.55, short: 'Tata', when: 'Jun 2008 – Jul 2009', kind: 'Industry role', title: 'Customer Service Executive', org: 'Tata Business Support Services Ltd., Pune', pts: [] },
+  { id: 'teach', track: 'teach', cls: 'teach', s: 2018.0, e: 2021.5, short: 'Teaching & training · Amravati', when: '2018 – 2021', kind: 'Teaching & training', title: 'Teaching & Training Roles', org: 'Amravati', pts: ['Clock-hour teacher: Bioinformatics (Dept. of Biotechnology, SGBAU); Cell & Molecular Biology (Shri Shivaji Science College).', 'Teaching Assistant, ARPIT MOOC "Skills for New Educational Architecture" on SWAYAM (MHRD).', 'Course content management, UGC-HRDC, SGBAU.', 'Freelance Trainer, Mahindra Pride Classroom (Naandi Foundation).'] },
+  { id: 'bsc', track: 'edu', cls: 'edu', s: 2009.5, when: '2009', kind: 'Degree', title: 'B.Sc. Biochemistry', org: 'Dr. Ambedkar College, Nagpur', pts: [] },
+  { id: 'msc', track: 'edu', cls: 'edu', s: 2011.3, when: '2011', kind: 'Degree', title: 'M.Sc. Bioinformatics', org: 'Bioinformatics Centre, University of Pune', pts: ['Thesis: Drug side-effects database "DRUGEFFECT".'] },
+  { id: 'net', track: 'edu', cls: 'edu', s: 2011.9, when: '2011', kind: 'Qualification', title: 'CSIR-UGC NET', org: 'Qualified for Lectureship and JRF', pts: [] },
+  { id: 'phd', track: 'edu', cls: 'edu', s: 2019.5, when: '2019', kind: 'Degree', title: 'Ph.D. Biotechnology', org: 'Sant Gadge Baba Amravati University', pts: ['Thesis: Computational study of herbal compounds against cancer targets and their synergistic effect.'] },
+];
+const WS = [
+  { y: '2013', yv: 2013.2, kind: 'Bioinformatics', t: 'Workshop on Drug Discovery Tools', w: 'DBT-sponsored hands-on session, Bioinformatics Infrastructure Facility, SGBAU, Amravati' },
+  { y: '2015', yv: 2015.2, kind: 'Bioinformatics', t: 'Workshop on Tools for Molecular Docking', w: 'DBT-sponsored hands-on session, BIF, SGBAU, Amravati' },
+  { y: '2016', yv: 2016.2, kind: 'Bioinformatics', t: 'Basic Bioinformatics Tools & Techniques', w: 'DBT-sponsored hands-on session, BIF, SGBAU, Amravati' },
+  { y: '2016–17', yv: 2016.8, kind: 'Teaching tech', t: 'MOODLE Learning Management System, one-week teacher training', w: 'LRT College of Commerce, Akola, with UGC-HRDC, SGBAU' },
+  { y: '2018', yv: 2018.3, kind: 'Teaching tech', t: 'ICT-Based Teaching & Learning Management System, one-week workshop', w: 'LRT College of Commerce, Akola, with UGC-HRDC, SGBAU' },
+  { y: '2018–19', yv: 2018.7, kind: 'Teaching tech', t: 'Video content development for MOOCs, Teachers Induction Program', w: 'Vidarbha Mahavidyalaya, Amravati' },
+  { y: '2018–19', yv: 2018.9, kind: 'Employability', t: "Students' Employability Enhancement Program", w: 'Mahindra Pride Classroom, Naandi Foundation, across colleges and ITIs in Vidarbha and Marathwada' },
+  { y: '2019', yv: 2019.1, kind: 'Bioinformatics', t: 'Python Programming skill-development program', w: 'BTISNet, Bioinformatics Centre, SGBAU, Amravati' },
+  { y: '2019–20', yv: 2019.7, kind: 'Teaching tech', t: 'Video content development for ARPIT learners', w: 'UGC-HRDC, SGBAU, Amravati' },
+];
+WS.forEach((w, i) => items.push({ id: 'ws' + i, track: 'ws', cls: 'ws', s: w.yv, when: w.y, kind: 'Workshop · ' + w.kind, title: w.t, org: w.w, pts: [] }));
+
+const TRACKS = [['roles', 'Roles'], ['teach', 'Teaching'], ['edu', 'Degrees'], ['ws', 'Workshops']];
+let html = '<div class="track"><span class="track-name">Year</span><div class="lane axis">';
+for (let y = 2008; y <= 2026; y += 2) html += `<span style="left:${pct(y)}%">${y}</span>`;
+html += '</div></div>';
+for (const [key, name] of TRACKS) {
+  html += `<div class="track"><span class="track-name">${name}</span><div class="lane" style="height:${key === 'roles' ? 40 : 34}px">`;
+  if (key === 'roles') html += `<span class="now-line" style="left:${pct(2026.97)}%"></span>`;
+  for (const it of items.filter(i => i.track === key)) {
+    const style = it.e ? `left:${pct(it.s)}%;width:${pct(it.e) - pct(it.s)}%;top:9px` : `left:${pct(it.s)}%;top:${key === 'edu' ? 10 : 8}px`;
+    html += `<button class="feat ${it.cls}" data-id="${it.id}" style="${style}" aria-label="${it.when}: ${it.title.replace(/"/g, '&quot;')}" title="${it.title.replace(/"/g, '&quot;')}">${it.e ? it.short : ''}</button>`;
+  }
+  html += '</div></div>';
+}
+$('#tracks').innerHTML = html;
+const order = [...items].sort((a, b) => a.s - b.s).map(i => i.id);
+function select(id) {
+  const it = items.find(i => i.id === id);
+  document.querySelectorAll('.feat').forEach(f => f.classList.toggle('sel', f.dataset.id === id));
+  const idx = order.indexOf(id);
+  $('#detail').innerHTML = `
+    <div><div class="when">${it.when}</div><div class="label kind">${it.kind}</div>
+      <div class="nav-btns"><button type="button" data-step="-1" ${idx === 0 ? 'disabled' : ''}>← Earlier</button><button type="button" data-step="1" ${idx === order.length - 1 ? 'disabled' : ''}>Later →</button></div></div>
+    <div><h3>${it.title}</h3><p class="org">${it.org}</p>${it.pts.length ? '<ul>' + it.pts.map(p => `<li>${p}</li>`).join('') + '</ul>' : ''}</div>`;
+}
+$('#tracks').addEventListener('click', e => { const f = e.target.closest('.feat'); if (f) select(f.dataset.id); });
+$('#detail').addEventListener('click', e => {
+  const b = e.target.closest('[data-step]'); if (!b) return;
+  const cur = document.querySelector('.feat.sel').dataset.id;
+  const next = order[order.indexOf(cur) + Number(b.dataset.step)];
+  if (next) { select(next); document.querySelector(`.feat[data-id="${next}"]`).scrollIntoView({ block: 'nearest', inline: 'center', behavior: reduce ? 'auto' : 'smooth' }); }
+});
+select('mitwpu');
+
+/* ---------- Pipeline ---------- */
+const STAGES = [
+  { name: 'Reads & basecalling', desc: 'Basecalling and quality handling of Oxford Nanopore MinION and Illumina reads, plus taxonomic profiling of metagenomic samples.', tools: ['Nanopore', 'Guppy', 'DADA2', 'Kraken/Bracken'] },
+  { name: 'Genome assembly', desc: 'Assembling and mapping viral genomes, including the 12 complete bovine coronavirus genomes submitted to NCBI.', tools: ['SAMtools', 'Bowtie', 'HISAT2'] },
+  { name: 'RNA-seq', desc: 'Alignment, quantification and de novo transcriptome assembly of Illumina RNA-seq data.', tools: ['HISAT2', 'featureCounts', 'Kallisto', 'Trinity'] },
+  { name: 'Phylogeny', desc: 'Multiple sequence alignment and phylogenetic tree building and visualization.', tools: ['MEGA', 'MAFFT', 'FigTree'] },
+  { name: 'Docking & MD', desc: 'Docking herbal compounds against targets such as NF-κB, then simulating and visualizing molecular dynamics.', tools: ['AutoDock', 'FlexX', 'MOE', 'Schrödinger', 'GROMACS', 'NAMD', 'PyMOL', 'VMD'] },
+  { name: 'Code & systems', desc: 'Scripting analysis pipelines and building and maintaining servers and databases.', tools: ['Python', 'R', 'Perl', 'Shell/AWK', 'Linux', 'macOS', 'Windows'] },
+];
+$('#pipeline').innerHTML = STAGES.map((s, i) => `<button class="stage" role="tab" id="st${i}" aria-controls="stage-panel" aria-selected="false" data-i="${i}"><span class="step">STAGE ${i + 1}</span><strong>${s.name}</strong><span class="n">${s.tools.length} tools</span></button>`).join('');
+function stage(i) {
+  document.querySelectorAll('.stage').forEach((b, j) => { b.setAttribute('aria-selected', j === i); b.tabIndex = j === i ? 0 : -1; });
+  const s = STAGES[i];
+  $('#stage-panel').setAttribute('aria-labelledby', 'st' + i);
+  $('#stage-panel').innerHTML = `<div><span class="label">Stage ${i + 1} of ${STAGES.length}</span><h3 style="margin-top:6px">${s.name}</h3><p>${s.desc}</p></div><div class="tools">${s.tools.map(t => `<span class="tool">${t}</span>`).join('')}</div>`;
+}
+$('#pipeline').addEventListener('click', e => { const b = e.target.closest('.stage'); if (b) stage(+b.dataset.i); });
+$('#pipeline').addEventListener('keydown', e => {
+  const cur = +document.querySelector('.stage[aria-selected="true"]').dataset.i;
+  const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+  if (d) { const n = (cur + d + STAGES.length) % STAGES.length; stage(n); $('#st' + n).focus(); }
+});
+stage(1);
+
+/* ---------- Workshops ---------- */
+const kinds = ['All', ...new Set(WS.map(w => w.kind))];
+$('#filters').innerHTML = kinds.map(k => `<button class="chip" type="button" aria-pressed="${k === 'All'}" data-k="${k}">${k}<span class="c">${k === 'All' ? WS.length : WS.filter(w => w.kind === k).length}</span></button>`).join('');
+function renderWS(k) {
+  document.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', c.dataset.k === k));
+  $('#ws-grid').innerHTML = WS.filter(w => k === 'All' || w.kind === k).map(w => `<li class="ws"><div class="top"><span class="yr">${w.y}</span><span class="kind">${w.kind}</span></div><strong>${w.t}</strong><small>${w.w}</small></li>`).join('');
+}
+$('#filters').addEventListener('click', e => { const c = e.target.closest('.chip'); if (c) renderWS(c.dataset.k); });
+renderWS('All');
+
+/* ---------- Locus bar: active section + scroll cursor ---------- */
+const links = [...document.querySelectorAll('#chrom a')];
+const secs = links.map(a => document.getElementById(a.dataset.sec));
+function onScroll() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const p = max > 0 ? Math.min(1, Math.max(0, scrollY / max)) : 0;
+  const chrom = $('#chrom');
+  $('#cursor').style.left = `calc(${p * 100}% - ${p * 2}px)`;
+  $('#coord').textContent = `chr:SH ${Math.round(p * 29870).toLocaleString('en-US')} bp`;
+  let active = null;
+  secs.forEach((s, i) => { if (s.getBoundingClientRect().top < innerHeight * 0.4) active = i; });
+  links.forEach((a, i) => a.classList.toggle('on', i === active));
+}
+addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+/* ---------- Copy buttons ---------- */
+document.querySelectorAll('[data-copy]').forEach(btn => btn.addEventListener('click', () => {
+  const el = document.getElementById(btn.dataset.copy), out = $('#copied');
+  navigator.clipboard.writeText(el.textContent).then(() => { out.textContent = `Copied ${btn.dataset.copy}`; }).catch(() => {
+    const r = document.createRange(); r.selectNodeContents(el); getSelection().removeAllRanges(); getSelection().addRange(r);
+    out.textContent = 'Selected. Press Ctrl+C to copy';
+  });
+  setTimeout(() => { out.textContent = ''; }, 2500);
+}));
+
+/* ---------- Theme changes ---------- */
+const retheme = () => { readColors(); drawHelix(); };
+addEventListener('resize', drawHelix);
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', retheme);
+new MutationObserver(retheme).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+</script>
+
+</body>
+</html>
