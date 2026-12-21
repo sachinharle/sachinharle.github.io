@@ -1,0 +1,55 @@
+# Tells Bing and other IndexNow search engines about the site's pages after each deploy,
+# so new or updated pages are crawled within hours instead of days.
+# The key file at the site root (b70568008279d6e7488dd7fd3c32887b.txt) proves the site is ours.
+name: IndexNow
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: true
+
+env:
+  SITE: https://sachinharle.github.io
+  INDEXNOW_KEY: b70568008279d6e7488dd7fd3c32887b
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Wait for GitHub Pages to deploy this commit
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          for i in $(seq 1 60); do
+            read -r status commit < <(gh api "repos/${GITHUB_REPOSITORY}/pages/builds/latest" --jq '"\(.status) \(.commit)"' || echo "unknown none")
+            echo "Pages build: $status ($commit)"
+            if [ "$commit" = "$GITHUB_SHA" ] && [ "$status" = "built" ]; then exit 0; fi
+            if [ "$commit" = "$GITHUB_SHA" ] && [ "$status" = "errored" ]; then echo "Pages build failed"; exit 1; fi
+            sleep 15
+          done
+          echo "Timed out waiting for the Pages deploy"; exit 1
+
+      - name: Submit the sitemap's pages to IndexNow
+        run: |
+          sleep 30   # let the CDN pick up the new deploy
+          curl -fsS "$SITE/$INDEXNOW_KEY.txt" | grep -qx "$INDEXNOW_KEY" || { echo "Key file not live yet"; exit 1; }
+          urls=$(curl -fsS "$SITE/sitemap.xml" | grep -o '<loc>[^<]*</loc>' | sed 's#</\?loc>##g')
+          echo "$urls"
+          body=$(jq -n --arg host "${SITE#https://}" --arg key "$INDEXNOW_KEY" \
+                      --arg loc "$SITE/$INDEXNOW_KEY.txt" --arg urls "$urls" \
+                 '{host: $host, key: $key, keyLocation: $loc, urlList: ($urls | split("\n") | map(select(length > 0)))}')
+          code=$(curl -sS -o response.txt -w '%{http_code}' -X POST https://api.indexnow.org/indexnow \
+                   -H 'Content-Type: application/json; charset=utf-8' -d "$body")
+          cat response.txt; echo
+          echo "IndexNow answered HTTP $code"
+          # 200 = accepted, 202 = accepted (key being checked)
+          [ "$code" = 200 ] || [ "$code" = 202 ]

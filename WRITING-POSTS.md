@@ -82,3 +82,11 @@ Software is listed from `_data/software.yml`, on both the homepage (Research sec
 Publications page. To add a package, copy one block in that file and edit it. Leave out lines you
 don't have (for example `demo`, `install`, `package` or `download`). Use the Zenodo "all versions"
 DOI, which always points to the latest release, and update `version` when you make a new release.
+
+## Search engines (IndexNow)
+
+After every push to `main`, the **IndexNow** workflow (`.github/workflows/indexnow.yml`) waits for
+GitHub Pages to finish deploying, then tells Bing and other IndexNow search engines about every page
+in the sitemap. You don't need to do anything. Leave the key file
+`b70568008279d6e7488dd7fd3c32887b.txt` in place: it proves the site is yours. You can see each
+run, and re-run it, in the repository's **Actions** tab.
