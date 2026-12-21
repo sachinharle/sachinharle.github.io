@@ -5,7 +5,7 @@
 - name: "OS-NADES Simulator"
   full_title: "EutecticSolvent (OS-NADES Simulator): solubility and eutectic phase diagrams in natural deep eutectic solvents with ORCA and openCOSMO-RS"
   year: 2026
-  version: "0.1.5"
+  version: "0.1.6"
   kind: "Python package · web app"
   license: MIT
   summary: "Predicts solid solubilities and solid–liquid (eutectic) phase diagrams in conventional and natural deep eutectic solvents from first principles, using ORCA σ-surfaces and openCOSMO-RS. Includes a Streamlit web app, a command-line tool, a compound library, NADES composition screening and benchmarks against NIST ThermoML data."
