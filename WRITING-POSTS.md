@@ -58,6 +58,7 @@ Tables use pipes, like the accession table in the first post.
 
 - **Edit:** open the file in `_posts`, click the pencil icon, change it, and commit.
 - **Hide a draft:** put drafts in a `_drafts` folder instead. They are not published.
+- **Publish a draft:** open the file in `_drafts`, click the pencil icon, and change the file name box at the top from `_drafts/my-post.md` to `_posts/2027-01-15-my-post.md` (today's date). Commit, and it goes live.
 - **Delete:** open the file, click **⋯ → Delete file**, and commit.
 
 ## If a post does not appear
