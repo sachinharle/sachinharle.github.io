@@ -200,6 +200,9 @@ section .wrap { padding-block: 72px; }
 .pub h3 { font: 600 1.02rem/1.45 var(--body); }
 .pub .authors { color: var(--muted); font-size: .88rem; margin-top: auto; }
 .pub .authors b { color: var(--fg); font-weight: 600; }
+.pubs.sw { grid-template-columns: repeat(2, 1fr); margin-top: 8px; }
+.sw-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: auto; font: 400 .78rem var(--mono); }
+.sw-links a { overflow-wrap: anywhere; }
 .pub .doi { font: 400 .75rem var(--mono); overflow-wrap: anywhere; }
 .ncbi { margin-top: 16px; display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: center; padding: 22px 24px; border-radius: 16px; background: var(--accent-soft); }
 .ncbi > * { min-width: 0; }
@@ -315,7 +318,7 @@ footer .wrap { padding-block: 26px 40px; display: flex; justify-content: space-b
   .stat:nth-child(-n+2) { border-bottom: 1px solid var(--line); }
   .pipeline { grid-template-columns: 1fr 1fr; }
   .stage::after { display: none; }
-  .pubs, .ws-grid { grid-template-columns: 1fr; }
+  .pubs, .pubs.sw, .ws-grid { grid-template-columns: 1fr; }
   .edu li { grid-template-columns: 64px 24px 1fr; gap: 0 10px; }
   .edu .yr { font-size: 1.05rem; }
   .hero .wrap { padding-top: 36px; }
@@ -575,6 +578,40 @@ footer .wrap { padding-block: 26px 40px; display: flex; justify-content: space-b
           "name": "KIJSET"
         }
       }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "OS-NADES Simulator",
+      "alternateName": "EutecticSolvent",
+      "description": "Predicts solid solubilities and solid-liquid (eutectic) phase diagrams in conventional and natural deep eutectic solvents with ORCA and openCOSMO-RS.",
+      "applicationCategory": "ScientificApplication",
+      "operatingSystem": "Windows, macOS, Linux",
+      "programmingLanguage": "Python",
+      "softwareVersion": "0.1.5",
+      "license": "https://opensource.org/licenses/MIT",
+      "author": { "@id": "https://sachinharle.github.io/#person" },
+      "codeRepository": "https://github.com/sachinharle/OS-NADES-Simulator",
+      "url": "https://os-nades.streamlit.app",
+      "sameAs": ["https://doi.org/10.5281/zenodo.25402594", "https://pypi.org/project/osnades/"],
+      "identifier": { "@type": "PropertyValue", "propertyID": "DOI", "value": "10.5281/zenodo.25402594" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "Kekule Sketch",
+      "description": "Desktop chemical structure editor: draw molecules, read and write SMILES and Molfiles, stereo bonds, formula and mass, and 3D structures with built-in RDKit.",
+      "applicationCategory": "ScientificApplication",
+      "operatingSystem": "Windows, macOS, Linux",
+      "programmingLanguage": "JavaScript",
+      "softwareVersion": "1.0.6",
+      "license": "https://opensource.org/licenses/MIT",
+      "author": { "@id": "https://sachinharle.github.io/#person" },
+      "codeRepository": "https://github.com/sachinharle/kekule-sketch",
+      "url": "https://github.com/sachinharle/kekule-sketch",
+      "downloadUrl": "https://github.com/sachinharle/kekule-sketch/releases/latest",
+      "sameAs": "https://doi.org/10.5281/zenodo.25416167",
+      "identifier": { "@type": "PropertyValue", "propertyID": "DOI", "value": "10.5281/zenodo.25416167" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
     }
   ]
 }
@@ -698,7 +735,23 @@ footer .wrap { padding-block: 26px 40px; display: flex; justify-content: space-b
           <p class="authors"><b>Harle S.</b>, Wadegaonkar P.</p>
         </li>
       </ol>
-      <a class="btn" href="/publications/" style="margin-top:16px;margin-bottom:4px">All publications, data &amp; BibTeX →</a>
+      <div class="acc-head" id="software" style="margin-top:28px"><h3>Published software</h3><span class="label">Open source · MIT · archived on Zenodo</span></div>
+      <ol class="pubs sw">
+        {% for t in site.data.software %}
+        <li class="pub">
+          <span class="venue">{{ t.kind }} · v{{ t.version }}</span>
+          <h3><a href="{{ t.repo }}" target="_blank" rel="noopener">{{ t.name }}</a></h3>
+          <p class="authors" style="margin-top:0">{{ t.summary }}</p>
+          <p class="sw-links">
+            <a href="{{ t.repo }}" target="_blank" rel="noopener">GitHub ↗</a>
+            {% if t.demo %}<a href="{{ t.demo }}" target="_blank" rel="noopener">Online demo ↗</a>{% endif %}
+            {% if t.download %}<a href="{{ t.download }}" target="_blank" rel="noopener">Download ↗</a>{% endif %}
+            <a href="https://doi.org/{{ t.doi }}" target="_blank" rel="noopener">doi:{{ t.doi }}</a>
+          </p>
+        </li>
+        {% endfor %}
+      </ol>
+      <a class="btn" href="/publications/" style="margin-top:16px;margin-bottom:4px">All publications, software, data &amp; BibTeX →</a>
       <div class="ncbi">
         <strong>12</strong>
         <div>

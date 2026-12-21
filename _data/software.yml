@@ -1,0 +1,31 @@
+# Software shown on /publications/ and the homepage (newest first).
+# To add one, copy a block and edit it. Leave out any line you do not have.
+# "doi" should be the Zenodo "all versions" (concept) DOI, which always points to the latest release.
+
+- name: "OS-NADES Simulator"
+  full_title: "EutecticSolvent (OS-NADES Simulator): solubility and eutectic phase diagrams in natural deep eutectic solvents with ORCA and openCOSMO-RS"
+  year: 2026
+  version: "0.1.5"
+  kind: "Python package · web app"
+  license: MIT
+  summary: "Predicts solid solubilities and solid–liquid (eutectic) phase diagrams in conventional and natural deep eutectic solvents from first principles, using ORCA σ-surfaces and openCOSMO-RS. Includes a Streamlit web app, a command-line tool, a compound library, NADES composition screening and benchmarks against NIST ThermoML data."
+  tags: [Python, ORCA, openCOSMO-RS, NADES, Streamlit]
+  repo: "https://github.com/sachinharle/OS-NADES-Simulator"
+  demo: "https://os-nades.streamlit.app"
+  install: "pip install osnades"
+  package: "https://pypi.org/project/osnades/"
+  doi: "10.5281/zenodo.25402594"
+  bibtex_key: harle2026osnades
+
+- name: "Kekule Sketch"
+  full_title: "Kekule Sketch"
+  year: 2026
+  version: "1.0.6"
+  kind: "Desktop app · macOS, Windows, Linux"
+  license: MIT
+  summary: "A desktop chemical structure editor. Draw molecules, read and write SMILES and Molfiles, draw wedge and hashed stereo bonds, see formula and mass, and add hydrogens. Built-in RDKit (WebAssembly) converts file formats and generates 3D structures (ETKDGv3, MMFF94). Its own chemistry code is written from scratch."
+  tags: [Electron, JavaScript, RDKit, SMILES, Molfile]
+  repo: "https://github.com/sachinharle/kekule-sketch"
+  download: "https://github.com/sachinharle/kekule-sketch/releases/latest"
+  doi: "10.5281/zenodo.25416167"
+  bibtex_key: harle2026kekule

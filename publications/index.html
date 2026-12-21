@@ -1,14 +1,14 @@
 ---
 layout: default
 title: Publications
-description: Journal articles, conference papers, GenBank sequence data and theses by Dr. Sachin Harle.
+description: Journal articles, conference papers, published software, GenBank sequence data and theses by Dr. Sachin Harle.
 ---
-{% assign pubs = site.data.publications %}
+{% assign pubs = site.data.publications %}{% assign sw = site.data.software %}
 <section class="blog-head gutter">
   <div class="wrap narrow">
     <span class="label">Publications</span>
     <h1>Publications &amp; data</h1>
-    <p class="dek">{{ pubs.size }} papers, 28 GenBank sequence records and 2 theses.</p>
+    <p class="dek">{{ pubs.size }} papers, {{ sw.size }} software packages, 28 GenBank sequence records and 2 theses.</p>
     <p class="pub-links">Also on <a href="https://scholar.google.com/citations?user=-TJ_ASwAAAAJ">Google Scholar</a> and <a href="https://orcid.org/0000-0001-5572-4047">ORCID</a>.</p>
   </div>
 </section>
@@ -34,6 +34,40 @@ description: Journal articles, conference papers, GenBank sequence data and thes
   {{ p.bibtex_extra }}
   year = { {{- p.year -}} }{% if p.doi %},
   doi = { {{- p.doi -}} }{% endif %}
+}</code></pre>
+            <button type="button" class="copy-bib">Copy BibTeX</button>
+          </details>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+
+    <h2 class="pub-h" id="software">Software</h2>
+    <p class="pub-note">Open source under the {{ sw[0].license }} licence. Each package is archived on Zenodo with a DOI you can cite.</p>
+    <ol class="pub-list sw-list">
+      {% for t in sw %}
+      <li class="pub-item">
+        <div class="pub-meta"><span class="pub-year">{{ t.year }}</span><span class="pub-type">{{ t.kind }} · v{{ t.version }}</span></div>
+        <h3><a href="{{ t.repo }}">{{ t.name }}</a></h3>
+        <p class="pub-venue">{{ t.summary }}</p>
+        <ul class="sw-tags">{% for g in t.tags %}<li>{{ g }}</li>{% endfor %}</ul>
+        {% if t.install %}<pre class="sw-install"><code>{{ t.install }}</code></pre>{% endif %}
+        <div class="pub-actions">
+          <a href="{{ t.repo }}">Source on GitHub</a>
+          {% if t.demo %}<a href="{{ t.demo }}">Online demo</a>{% endif %}
+          {% if t.package %}<a href="{{ t.package }}">PyPI</a>{% endif %}
+          {% if t.download %}<a href="{{ t.download }}">Download</a>{% endif %}
+          <a href="https://doi.org/{{ t.doi }}">DOI: {{ t.doi }}</a>
+          <details class="cite">
+            <summary>Cite (BibTeX)</summary>
+<pre><code>@software{ {{- t.bibtex_key }},
+  title = { {{- t.full_title -}} },
+  author = {Harle, Sachin},
+  publisher = {Zenodo},
+  version = { {{- t.version -}} },
+  year = { {{- t.year -}} },
+  doi = { {{- t.doi -}} },
+  url = { {{- t.repo -}} }
 }</code></pre>
             <button type="button" class="copy-bib">Copy BibTeX</button>
           </details>

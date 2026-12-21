@@ -75,3 +75,10 @@ Papers on the Publications page come from `_data/publications.yml`.
 1. Open https://github.com/sachinharle/sachinharle.github.io/blob/main/_data/publications.yml and click the pencil icon.
 2. Copy an existing block (from `- year:` down to the blank line), paste it at the top of the list, and change the details. Put your own name in `**` `**` so it shows in bold. Leave out any line you don't have, such as `doi` or `pmid`.
 3. Click **Commit changes**. The page updates in a minute or two.
+
+## Adding software
+
+Software is listed from `_data/software.yml`, on both the homepage (Research section) and the
+Publications page. To add a package, copy one block in that file and edit it. Leave out lines you
+don't have (for example `demo`, `install`, `package` or `download`). Use the Zenodo "all versions"
+DOI, which always points to the latest release, and update `version` when you make a new release.
