@@ -66,3 +66,11 @@ Tables use pipes, like the accession table in the first post.
 - Check the top block starts and ends with `---` lines.
 - A post dated in the future is not shown until that date.
 - Open the repository's **Actions** tab to see whether the last build failed and why.
+
+## Adding a publication
+
+Papers on the Publications page come from `_data/publications.yml`.
+
+1. Open https://github.com/sachinharle/sachinharle.github.io/blob/main/_data/publications.yml and click the pencil icon.
+2. Copy an existing block (from `- year:` down to the blank line), paste it at the top of the list, and change the details. Put your own name in `**` `**` so it shows in bold. Leave out any line you don't have, such as `doi` or `pmid`.
+3. Click **Commit changes**. The page updates in a minute or two.

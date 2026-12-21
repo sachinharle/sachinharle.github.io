@@ -2,7 +2,7 @@
   <div class="wrap">
     <a class="mark" href="/">S. Harle</a>
     <nav aria-label="Site">
-      <a href="/#research">Research</a>
+      <a href="/publications/"{% if page.url contains '/publications/' %} class="on"{% endif %}>Publications</a>
       <a href="/blog/"{% if page.url contains '/blog/' %} class="on"{% endif %}>Blog</a>
       <a href="/Sachin_Harle_CV.pdf">CV</a>
       <a href="/#contact">Contact</a>

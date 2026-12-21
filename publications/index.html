@@ -1,0 +1,107 @@
+---
+layout: default
+title: Publications
+description: Journal articles, conference papers, GenBank sequence data and theses by Dr. Sachin Harle.
+---
+{% assign pubs = site.data.publications %}
+<section class="blog-head gutter">
+  <div class="wrap narrow">
+    <span class="label">Publications</span>
+    <h1>Publications &amp; data</h1>
+    <p class="dek">{{ pubs.size }} papers, 28 GenBank sequence records and 2 theses.</p>
+    <p class="pub-links">Also on <a href="https://scholar.google.com/citations?user=-TJ_ASwAAAAJ">Google Scholar</a> and <a href="https://orcid.org/0000-0001-5572-4047">ORCID</a>.</p>
+  </div>
+</section>
+
+<section class="gutter">
+  <div class="wrap narrow">
+    <h2 class="pub-h">Papers</h2>
+    <ol class="pub-list" reversed>
+      {% for p in pubs %}
+      <li class="pub-item">
+        <div class="pub-meta"><span class="pub-year">{{ p.year }}</span><span class="pub-type">{{ p.type }}</span></div>
+        <h3>{% if p.doi %}<a href="https://doi.org/{{ p.doi }}">{{ p.title }}</a>{% else %}{{ p.title }}{% endif %}</h3>
+        <p class="pub-authors">{{ p.authors | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
+        <p class="pub-venue"><em>{{ p.venue }}</em>{% if p.details %}, {{ p.details }}{% endif %}, {{ p.year }}.</p>
+        <div class="pub-actions">
+          {% if p.doi %}<a href="https://doi.org/{{ p.doi }}">DOI: {{ p.doi }}</a>{% endif %}
+          {% if p.pmid %}<a href="https://pubmed.ncbi.nlm.nih.gov/{{ p.pmid }}/">PubMed {{ p.pmid }}</a>{% endif %}
+          <details class="cite">
+            <summary>Cite (BibTeX)</summary>
+<pre><code>@{{ p.bibtex_type | default: 'article' }}{ {{- p.bibtex_key }},
+  title = { {{- p.title -}} },
+  author = { {{- p.bibtex_authors -}} },
+  {{ p.bibtex_extra }}
+  year = { {{- p.year -}} }{% if p.doi %},
+  doi = { {{- p.doi -}} }{% endif %}
+}</code></pre>
+            <button type="button" class="copy-bib">Copy BibTeX</button>
+          </details>
+        </div>
+      </li>
+      {% endfor %}
+    </ol>
+
+    <h2 class="pub-h">Sequence data on NCBI GenBank</h2>
+    <p class="pub-note">28 records. Each accession opens on NCBI Nucleotide.</p>
+
+    <h3 class="data-h">Bovine coronavirus complete genomes <span>12 records · BCoV/IND 2021–22 isolates · Oxford Nanopore MinION</span></h3>
+    <div class="table-wrap"><table class="data">
+      <thead><tr><th>Accession</th><th>Isolate</th><th class="n">Length (bp)</th></tr></thead>
+      <tbody>
+        {% assign bcov = "OP820530.1|F31|2021|30,867;OP820531.1|F85|2021|30,870;OP820532.1|F93|2021|30,928;OP820533.1|N156|2021|30,955;OP820534.1|N48|2021|30,948;OP820535.1|N55|2021|31,014;OP820536.1|N60|2021|31,019;OP820537.1|N61|2021|31,014;OP820538.1|N70|2021|30,871;OP820539.1|N77|2021|30,875;OP820540.1|N388|2022|30,941;OP820541.1|N471|2022|30,938" | split: ";" %}
+        {% for row in bcov %}{% assign r = row | split: "|" %}
+        <tr><td><a href="https://www.ncbi.nlm.nih.gov/nuccore/{{ r[0] }}">{{ r[0] }}</a></td><td>BCoV/IND/{{ r[2] }}/{{ r[1] }}</td><td class="n">{{ r[3] }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+
+    <h3 class="data-h">ACE2 receptor mRNA <span>6 records · complete cds</span></h3>
+    <div class="table-wrap"><table class="data">
+      <thead><tr><th>Accession</th><th>Species</th><th>Isoform</th><th class="n">Length (bp)</th></tr></thead>
+      <tbody>
+        {% assign ace = "OP870040.1|Sheep (Ovis aries)|X1|2,687;OP870039.1|Sheep (Ovis aries)|X2|3,242;OP870038.1|Sheep (Ovis aries)|X3|2,826;OP870037.1|Sheep (Ovis aries)|X4|3,346;OP870036.1|Water buffalo (Bubalus bubalis)|X1|3,713;OP870035.1|Water buffalo (Bubalus bubalis)|X2|3,586" | split: ";" %}
+        {% for row in ace %}{% assign r = row | split: "|" %}
+        <tr><td><a href="https://www.ncbi.nlm.nih.gov/nuccore/{{ r[0] }}">{{ r[0] }}</a></td><td>{{ r[1] }}</td><td>{{ r[2] }}</td><td class="n">{{ r[3] }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+
+    <h3 class="data-h">Feline coronavirus partial genomes <span>10 records · 2022–23 isolates</span></h3>
+    <div class="table-wrap"><table class="data">
+      <thead><tr><th>Accession</th><th>Virus</th><th>Isolate</th><th class="n">Length (bp)</th></tr></thead>
+      <tbody>
+        {% assign fcov = "PP254206.1|FCoV|ZD/22/332i|29,229;PP254207.1|FCoV|ZD/22/337i|29,229;PP254208.1|FCoV|ZD/22/385i|29,286;PP254209.1|FCoV|ZD/22/519i|29,221;PP254210.1|FCoV|ZD/22/561i|29,199;PP254211.1|FCoV|ZD/22/563i|29,175;PP254212.1|FCoV|ZD/22/639i|29,265;PP254213.1|FIPV|ZD/22/719i|29,224;PP254214.1|FIPV|ZD/23/756i|29,203;PP254215.1|FCoV|Cat/MP/Or-Re/ZD/22-01/Di2|29,219" | split: ";" %}
+        {% for row in fcov %}{% assign r = row | split: "|" %}
+        <tr><td><a href="https://www.ncbi.nlm.nih.gov/nuccore/{{ r[0] }}">{{ r[0] }}</a></td><td>{{ r[1] }}</td><td>{{ r[2] }}</td><td class="n">{{ r[3] }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+
+    <h2 class="pub-h">Theses</h2>
+    <ol class="pub-list plain">
+      <li class="pub-item">
+        <div class="pub-meta"><span class="pub-year">2019</span><span class="pub-type">Ph.D. thesis</span></div>
+        <h3>Computational study of herbal compounds against cancer targets and their synergistic effect</h3>
+        <p class="pub-venue">Department of Biotechnology, Sant Gadge Baba Amravati University, Amravati.</p>
+      </li>
+      <li class="pub-item">
+        <div class="pub-meta"><span class="pub-year">2011</span><span class="pub-type">M.Sc. thesis</span></div>
+        <h3>Drug side-effects database “DRUGEFFECT”</h3>
+        <p class="pub-venue">Bioinformatics Centre, University of Pune.</p>
+      </li>
+    </ol>
+  </div>
+</section>
+
+<script>
+document.querySelectorAll('.copy-bib').forEach(function (btn) {
+  btn.addEventListener('click', function () {
+    var code = btn.parentElement.querySelector('code');
+    var done = function (msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = 'Copy BibTeX'; }, 2000); };
+    if (navigator.clipboard) {
+      navigator.clipboard.writeText(code.textContent).then(function () { done('Copied'); }, function () { done('Select and copy'); });
+    } else { done('Select and copy'); }
+  });
+});
+</script>

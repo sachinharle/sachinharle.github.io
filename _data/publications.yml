@@ -1,0 +1,36 @@
+# Publications shown on /publications/ (newest first).
+# To add one, copy a block and edit it. Leave out any line you do not have.
+# "authors" is the author list as it should appear; wrap your own name in ** ** to show it in bold.
+
+- year: 2025
+  type: Journal article
+  title: "Genomic insights into the potency and functional roles of Lactobacillus species in term and preterm births"
+  authors: "Talukdar D., Jinnenahalli Rajua Y., Jana P., Sharma K., Babele P., Kothidar A., Ahrodia T., Narendrakumar L., Ramani Shyam K., Singh U., Tanwar S., **Harle S.**, Chaudhuri S., Raghavan S., Wadhwa N., Mukherjee S., Bhatnagar S., Das B., GARBH-Ini study group"
+  venue: "Genomics"
+  details: "117(4): 111063"
+  doi: "10.1016/j.ygeno.2025.111063"
+  pmid: "40456421"
+  bibtex_key: talukdar2025genomic
+  bibtex_authors: "Talukdar, Daizee and Jinnenahalli Rajua, Yodhaanjali and Jana, Pradipta and Sharma, Komal and Babele, Prabhakar and Kothidar, Akansha and Ahrodia, Taruna and Narendrakumar, Lekshmi and Ramani Shyam, K. and Singh, Upma and Tanwar, Subhash and Harle, Sachin and Chaudhuri, Susmita and Raghavan, Sreevatsan and Wadhwa, Nitya and Mukherjee, Souvik and Bhatnagar, Shinjini and Das, Bhabatosh and {GARBH-Ini study group}"
+  bibtex_extra: "journal = {Genomics},\n  volume = {117},\n  number = {4},\n  pages = {111063},"
+
+- year: 2025
+  type: Conference paper
+  title: "Stability of Gut Microbiome Profiles: Effects of Storage Conditions and Preservation"
+  authors: "Bokey N., **Harle S.**, Joy J."
+  venue: "2nd International Conference on Integration of Computational Intelligent System (ICICIS)"
+  details: "IEEE"
+  bibtex_key: bokey2025stability
+  bibtex_type: inproceedings
+  bibtex_authors: "Bokey, Neha and Harle, Sachin and Joy, Jancy"
+  bibtex_extra: "booktitle = {2025 2nd International Conference on Integration of Computational Intelligent System (ICICIS)},\n  publisher = {IEEE},"
+
+- year: 2017
+  type: Journal article
+  title: "Molecular docking study of herbal compounds against NF-κB using Schrödinger and AutoDock molecular docking softwares"
+  authors: "**Harle S.**, Wadegaonkar P."
+  venue: "KIJSET"
+  details: "4(1)"
+  bibtex_key: harle2017molecular
+  bibtex_authors: "Harle, Sachin and Wadegaonkar, Prasad"
+  bibtex_extra: "journal = {KIJSET},\n  volume = {4},\n  number = {1},"
