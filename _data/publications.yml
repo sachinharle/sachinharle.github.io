@@ -30,8 +30,8 @@
   type: Journal article
   title: "Molecular docking study of herbal compounds against NF-κB using Schrödinger and AutoDock molecular docking softwares"
   authors: "**Harle S.**, Wadegaonkar P."
-  venue: "KIJSET"
-  details: "4(1)"
+  venue: "Kaav International Journal of Science, Engineering & Technology (KIJSET)"
+  details: "4(1), ISSN 2348-5477"
   bibtex_key: harle2017molecular
   bibtex_authors: "Harle, Sachin and Wadegaonkar, Prasad"
-  bibtex_extra: "journal = {KIJSET},\n  volume = {4},\n  number = {1},"
+  bibtex_extra: "journal = {Kaav International Journal of Science, Engineering \\& Technology},\n  volume = {4},\n  number = {1},\n  issn = {2348-5477},"
