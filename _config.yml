@@ -1,0 +1,29 @@
+title: Dr. Sachin Harle
+description: Assistant Professor and bioinformatician at MIT World Peace University, Pune, working on NGS and viral metagenomics.
+url: https://sachinharle.github.io
+baseurl: ""
+author:
+  name: Dr. Sachin Harle
+  email: sachin.harle@mitwpu.edu.in
+lang: en
+timezone: Asia/Kolkata
+permalink: /blog/:year/:month/:title/
+markdown: kramdown
+kramdown:
+  input: GFM
+  syntax_highlighter_opts:
+    disable: true
+plugins:
+  - jekyll-feed
+  - jekyll-sitemap
+feed:
+  path: blog/feed.xml
+exclude:
+  - README.md
+  - WRITING-POSTS.md
+defaults:
+  - scope:
+      path: ""
+      type: posts
+    values:
+      layout: post

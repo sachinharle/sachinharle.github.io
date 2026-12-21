@@ -1,0 +1,68 @@
+# How to add a blog post
+
+Posts live in the `_posts` folder. Each post is one Markdown text file. GitHub Pages turns it into a styled page, lists it on `/blog/` and on the homepage, and adds it to the RSS feed and sitemap. It usually goes live 1–2 minutes after you save.
+
+## Add a post on github.com
+
+1. Open https://github.com/sachinharle/sachinharle.github.io/tree/main/_posts
+2. Click **Add file → Create new file**.
+3. Name the file with the date and a short title, joined by hyphens, ending in `.md`:
+
+   ```
+   2027-01-15-teaching-phylogenetics-with-mega.md
+   ```
+
+   The date sets the post's date. The rest becomes the web address:
+   `sachinharle.github.io/blog/2027/01/teaching-phylogenetics-with-mega/`
+
+4. Paste this at the top of the file and fill it in:
+
+   ```
+   ---
+   title: "Teaching phylogenetics with MEGA"
+   description: "One sentence that appears on the blog page and in link previews."
+   tags: [Teaching, Phylogenetics]
+   ---
+
+   Your first paragraph starts here.
+   ```
+
+5. Write the post below the second `---`.
+6. Click **Commit changes**.
+
+## Markdown you will use most
+
+| You type | You get |
+| --- | --- |
+| `## Section heading` | A section heading |
+| `**bold**` and `*italic*` | **bold** and *italic* |
+| `[link text](https://example.com)` | A link |
+| `- item` on each line | A bullet list |
+| `1. step` on each line | A numbered list |
+| `` `samtools sort` `` | Inline code |
+| Three backticks on the lines above and below a block | A code block |
+| `> quoted text` | A quotation |
+
+Tables use pipes, like the accession table in the first post.
+
+## Images
+
+1. Upload the image to the `assets` folder (**Add file → Upload files**).
+2. In the post, write:
+
+   ```
+   ![Short description of the image](/assets/your-image.jpg)
+   ```
+
+## Editing or removing a post
+
+- **Edit:** open the file in `_posts`, click the pencil icon, change it, and commit.
+- **Hide a draft:** put drafts in a `_drafts` folder instead. They are not published.
+- **Delete:** open the file, click **⋯ → Delete file**, and commit.
+
+## If a post does not appear
+
+- Check the file name starts with a date in `YYYY-MM-DD` form and ends in `.md`.
+- Check the top block starts and ends with `---` lines.
+- A post dated in the future is not shown until that date.
+- Open the repository's **Actions** tab to see whether the last build failed and why.

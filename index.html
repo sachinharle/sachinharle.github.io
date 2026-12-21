@@ -1,3 +1,6 @@
+---
+# Processed by Jekyll so the Blog section can list the latest posts.
+---
 <!doctype html>
 <html lang="en">
 <head>
@@ -281,6 +284,15 @@ section .wrap { padding-block: 72px; }
 .ccard button { grid-column: 2; grid-row: 1 / span 2; font: 500 .82rem var(--body); padding: 8px 14px; border-radius: 999px; border: 0; background: var(--bg); color: var(--fg); cursor: pointer; }
 .cvlink { justify-self: start; margin-top: 6px; padding: 12px 20px; border-radius: 999px; background: var(--accent); color: var(--bg); font: 600 .95rem var(--body); text-decoration: none; }
 .cvlink:hover { filter: brightness(1.08); }
+.blog-list { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.blog-list li { min-width: 0; display: flex; }
+.blog-list a { flex: 1; display: flex; flex-direction: column; gap: 8px; padding: 22px; border-radius: 16px; border: 1px solid var(--line); background: var(--surface); color: var(--fg); text-decoration: none; transition: border-color .15s, transform .15s; }
+.blog-list a:hover { border-color: var(--accent); transform: translateY(-2px); }
+.blog-list .bdate { font: 400 .78rem var(--mono); color: var(--muted); }
+.blog-list strong { font: 700 1.2rem/1.25 var(--display); letter-spacing: -.01em; }
+.blog-list .bdesc { color: var(--muted); font-size: .92rem; }
+.blog-list .bmore { margin-top: auto; padding-top: 6px; color: var(--accent); font: 500 .82rem var(--mono); }
+@media (max-width: 900px) { .blog-list { grid-template-columns: 1fr; } }
 .copied { font: 400 .8rem var(--mono); color: inherit; opacity: .8; min-height: 1.2em; }
 footer .wrap { padding-block: 26px 40px; display: flex; justify-content: space-between; gap: 12px; flex-wrap: wrap; color: var(--muted); font-size: .85rem; }
 
@@ -579,6 +591,7 @@ footer .wrap { padding-block: 26px 40px; display: flex; justify-content: space-b
       <a href="#skills" data-sec="skills">Skills</a>
       <a href="#workshops" data-sec="workshops">Training</a>
       <a href="#education" data-sec="education">Education</a>
+      <a href="#blog" data-sec="blog">Blog</a>
       <a href="#contact" data-sec="contact">Contact</a>
       <span class="cursor" id="cursor"></span>
     </nav>
@@ -732,10 +745,22 @@ footer .wrap { padding-block: 26px 40px; display: flex; justify-content: space-b
     </div>
   </section>
 
+  <section id="blog" class="gutter">
+    <div class="wrap">
+      <div class="sec-head"><span class="label">07 · Blog</span><h2>Notes from the bench and the classroom</h2><p>Short write-ups on sequencing, viral genomics and bioinformatics tools, and on teaching them.</p></div>
+      <ol class="blog-list">
+        {% for post in site.posts limit:3 %}
+        <li><a href="{{ post.url }}"><span class="bdate">{{ post.date | date: '%-d %b %Y' }}</span><strong>{{ post.title }}</strong><span class="bdesc">{{ post.description | default: post.excerpt | strip_html | truncate: 160 }}</span><span class="bmore">Read post →</span></a></li>
+        {% endfor %}
+      </ol>
+      <a class="btn" href="/blog/" style="margin-top:18px">All blog posts →</a>
+    </div>
+  </section>
+
   <section id="contact" class="contact gutter">
     <div class="wrap">
       <div>
-        <span class="label">07 · Contact</span>
+        <span class="label">08 · Contact</span>
         <h2>Open to research collaborations, teaching and training.</h2>
       </div>
       <div class="cards">

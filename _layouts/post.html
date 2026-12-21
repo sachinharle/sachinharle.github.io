@@ -1,0 +1,41 @@
+---
+layout: default
+---
+{% assign words = content | number_of_words %}
+{% assign minutes = words | divided_by: 200 | plus: 1 %}
+<article class="post gutter">
+  <div class="wrap narrow">
+    <a class="back" href="/blog/">← All posts</a>
+    <header class="post-head">
+      <div class="meta"><time datetime="{{ page.date | date_to_xmlschema }}">{{ page.date | date: '%-d %B %Y' }}</time> · {{ minutes }} min read</div>
+      <h1>{{ page.title }}</h1>
+      {% if page.description %}<p class="dek">{{ page.description }}</p>{% endif %}
+      {% if page.tags.size > 0 %}<div class="tags">{% for t in page.tags %}<span class="tag">{{ t }}</span>{% endfor %}</div>{% endif %}
+    </header>
+    <div class="prose">
+{{ content }}
+    </div>
+    <aside class="byline">
+      <img src="/assets/avatar.jpg" alt="" width="64" height="64">
+      <div><strong>Dr. Sachin Harle</strong><span>Assistant Professor and bioinformatician, MIT World Peace University, Pune. <a href="/">About me</a></span></div>
+    </aside>
+    <nav class="pn">
+      {% if page.previous %}<a href="{{ page.previous.url }}"><span>Older</span>{{ page.previous.title }}</a>{% else %}<span></span>{% endif %}
+      {% if page.next %}<a class="r" href="{{ page.next.url }}"><span>Newer</span>{{ page.next.title }}</a>{% endif %}
+    </nav>
+  </div>
+</article>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  "headline": {{ page.title | jsonify }},
+  "description": {{ page.description | default: page.excerpt | strip_html | strip_newlines | jsonify }},
+  "datePublished": "{{ page.date | date_to_xmlschema }}",
+  "dateModified": "{{ page.last_modified_at | default: page.date | date_to_xmlschema }}",
+  "url": "{{ page.url | absolute_url }}",
+  "image": "{{ page.image | default: '/og-image.jpg' | absolute_url }}",
+  "author": {"@type": "Person", "@id": "https://sachinharle.github.io/#person", "name": "Sachin Harle", "url": "https://sachinharle.github.io/"},
+  "mainEntityOfPage": "{{ page.url | absolute_url }}"
+}
+</script>

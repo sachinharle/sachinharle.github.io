@@ -1,0 +1,33 @@
+---
+layout: default
+title: Blog
+description: Notes on bioinformatics, NGS and viral genomics, and teaching, by Dr. Sachin Harle.
+---
+<section class="blog-head gutter">
+  <div class="wrap narrow">
+    <span class="label">Blog</span>
+    <h1>Notes from the bench and the classroom</h1>
+    <p class="dek">Short write-ups on sequencing, viral genomics and bioinformatics tools, and on teaching them.</p>
+  </div>
+</section>
+<section class="gutter">
+  <div class="wrap narrow">
+    {% if site.posts.size > 0 %}
+    <ol class="post-list">
+      {% for post in site.posts %}
+      {% assign words = post.content | number_of_words %}
+      <li>
+        <a href="{{ post.url }}">
+          <div class="meta"><time datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%-d %b %Y' }}</time> · {{ words | divided_by: 200 | plus: 1 }} min read</div>
+          <h2>{{ post.title }}</h2>
+          <p>{{ post.description | default: post.excerpt | strip_html | truncate: 200 }}</p>
+          <span class="more">Read post →</span>
+        </a>
+      </li>
+      {% endfor %}
+    </ol>
+    {% else %}
+    <p class="empty">The first posts are on their way.</p>
+    {% endif %}
+  </div>
+</section>
