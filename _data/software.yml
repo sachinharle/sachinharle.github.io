@@ -2,6 +2,20 @@
 # To add one, copy a block and edit it. Leave out any line you do not have.
 # "doi" should be the Zenodo "all versions" (concept) DOI, which always points to the latest release.
 
+- name: "ligtop"
+  full_title: "ligtop: evidence-based protein-ligand topologies for GROMACS"
+  year: 2026
+  version: "0.4.0"
+  kind: "Python CLI · GROMACS"
+  license: MIT
+  summary: "Builds ready-to-run protein–ligand GROMACS systems from a docked complex. Parametrizes the ligand with up to three free force-field routes (OpenFF Sage, GAFF2, CGenFF from CHARMM-GUI), scores each against QM data, checks the GROMACS conversion is exact, and fits CGenFF torsions, ring terms and charges to Psi4 QM data."
+  tags: [Python, GROMACS, OpenFF, GAFF2, CGenFF]
+  repo: "https://github.com/sachinharle/ligtop"
+  install: "pip install ligtop"
+  package: "https://pypi.org/project/ligtop/"
+  doi: "10.5281/zenodo.25509121"
+  bibtex_key: harle2026ligtop
+
 - name: "OS-NADES Simulator"
   full_title: "EutecticSolvent (OS-NADES Simulator): solubility and eutectic phase diagrams in natural deep eutectic solvents with ORCA and openCOSMO-RS"
   year: 2026

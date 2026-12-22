@@ -200,7 +200,7 @@ section .wrap { padding-block: 72px; }
 .pub h3 { font: 600 1.02rem/1.45 var(--body); }
 .pub .authors { color: var(--muted); font-size: .88rem; margin-top: auto; }
 .pub .authors b { color: var(--fg); font-weight: 600; }
-.pubs.sw { grid-template-columns: repeat(2, 1fr); margin-top: 8px; }
+.pubs.sw { margin-top: 8px; }
 .sw-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: auto; font: 400 .78rem var(--mono); }
 .sw-links a { overflow-wrap: anywhere; }
 .pub .doi { font: 400 .75rem var(--mono); overflow-wrap: anywhere; }
@@ -589,6 +589,21 @@ footer .wrap { padding-block: 26px 40px; display: flex; justify-content: space-b
     },
     {
       "@type": "SoftwareApplication",
+      "name": "ligtop",
+      "description": "Builds protein-ligand GROMACS systems from a docked complex, choosing the ligand force field (OpenFF, GAFF2, CGenFF) by evidence and fitting CGenFF parameters to QM data.",
+      "applicationCategory": "ScientificApplication",
+      "programmingLanguage": "Python",
+      "softwareVersion": "0.4.0",
+      "license": "https://opensource.org/licenses/MIT",
+      "author": { "@id": "https://sachinharle.github.io/#person" },
+      "codeRepository": "https://github.com/sachinharle/ligtop",
+      "url": "https://github.com/sachinharle/ligtop",
+      "sameAs": ["https://doi.org/10.5281/zenodo.25509121", "https://pypi.org/project/ligtop/"],
+      "identifier": { "@type": "PropertyValue", "propertyID": "DOI", "value": "10.5281/zenodo.25509121" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+    },
+    {
+      "@type": "SoftwareApplication",
       "name": "OS-NADES Simulator",
       "alternateName": "EutecticSolvent",
       "description": "Predicts solid solubilities and solid-liquid (eutectic) phase diagrams in conventional and natural deep eutectic solvents with ORCA and openCOSMO-RS.",
@@ -755,6 +770,7 @@ footer .wrap { padding-block: 26px 40px; display: flex; justify-content: space-b
             <a href="{{ t.repo }}" target="_blank" rel="noopener">GitHub ↗</a>
             {% if t.demo %}<a href="{{ t.demo }}" target="_blank" rel="noopener">Online demo ↗</a>{% endif %}
             {% if t.download %}<a href="{{ t.download }}" target="_blank" rel="noopener">Download ↗</a>{% endif %}
+            {% if t.package and t.demo == nil %}<a href="{{ t.package }}" target="_blank" rel="noopener">PyPI ↗</a>{% endif %}
             <a href="https://doi.org/{{ t.doi }}" target="_blank" rel="noopener">doi:{{ t.doi }}</a>
           </p>
         </li>
