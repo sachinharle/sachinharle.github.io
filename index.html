@@ -200,7 +200,7 @@ section .wrap { padding-block: 72px; }
 .pub h3 { font: 600 1.02rem/1.45 var(--body); }
 .pub .authors { color: var(--muted); font-size: .88rem; margin-top: auto; }
 .pub .authors b { color: var(--fg); font-weight: 600; }
-.pubs.sw { margin-top: 8px; }
+.pubs.sw { margin-top: 8px; grid-template-columns: 1fr 1fr; }
 .sw-links { display: flex; flex-wrap: wrap; gap: 6px 16px; margin-top: auto; font: 400 .78rem var(--mono); }
 .sw-links a { overflow-wrap: anywhere; }
 .pub .doi { font: 400 .75rem var(--mono); overflow-wrap: anywhere; }
@@ -591,6 +591,23 @@ footer .wrap { padding-block: 26px 40px; display: flex; justify-content: space-b
           "issn": "2348-5477"
         }
       }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "name": "LabCanvas",
+      "description": "Free desktop tool for drawing life-science figures: arrange openly licensed science icons with arrows and labels, and export a high-resolution PNG.",
+      "applicationCategory": "ScientificApplication",
+      "operatingSystem": "Windows, macOS, Linux",
+      "programmingLanguage": "Rust",
+      "softwareVersion": "0.1.2",
+      "license": "https://opensource.org/licenses/MIT",
+      "author": { "@id": "https://sachinharle.github.io/#person" },
+      "codeRepository": "https://github.com/sachinharle/labcanvas",
+      "url": "https://github.com/sachinharle/labcanvas",
+      "downloadUrl": "https://github.com/sachinharle/labcanvas/releases",
+      "sameAs": "https://doi.org/10.5281/zenodo.25517121",
+      "identifier": { "@type": "PropertyValue", "propertyID": "DOI", "value": "10.5281/zenodo.25517121" },
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
     },
     {
       "@type": "SoftwareApplication",

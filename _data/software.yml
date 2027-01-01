@@ -2,6 +2,19 @@
 # To add one, copy a block and edit it. Leave out any line you do not have.
 # "doi" should be the Zenodo "all versions" (concept) DOI, which always points to the latest release.
 
+- name: "LabCanvas"
+  full_title: "LabCanvas"
+  year: 2026
+  version: "0.1.2"
+  kind: "Desktop app · macOS, Windows, Linux"
+  license: MIT
+  summary: "A free desktop tool for drawing life-science figures. Pick from 323 openly licensed science icons or start from a template, arrange them on a page with arrows, shapes and labels, and export a high-resolution PNG. Includes a command-line tool for scripted figures."
+  tags: [Rust, egui, Scientific illustration, Figures]
+  repo: "https://github.com/sachinharle/labcanvas"
+  download: "https://github.com/sachinharle/labcanvas/releases"
+  doi: "10.5281/zenodo.25517121"
+  bibtex_key: harle2026labcanvas
+
 - name: "ligtop"
   full_title: "ligtop: evidence-based protein-ligand topologies for GROMACS"
   year: 2026
